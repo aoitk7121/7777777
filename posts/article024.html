@@ -26,6 +26,8 @@
     .credits { font-size: .82rem; line-height: 2; color: #888; }
     .credits strong { color: #333; font-weight: 500; }
     .members { font-size: .88rem; line-height: 2.1; color: #333; }
+    .mv-wrap { position: relative; width: 100%; aspect-ratio: 16/9; margin: 1.5rem 0 2rem; background: #000; }
+    .mv-wrap iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
     @media (max-width: 600px) {
       .tour-item { grid-template-columns: 1fr; gap: .25rem; }
       .info-table th { width: 5.6rem; }
@@ -96,11 +98,15 @@
 
   <p class="body-text">wanbed「Beat」2026年12月16日公開。</p>
 
-  <div class="artist-links" style="margin-top:0;">
-    <a class="artist-link" href="https://youtube.com/@wanbedjp" target="_blank" rel="noopener">▷ Watch on YouTube</a>
+  <div class="mv-wrap">
+    <iframe src="https://www.youtube.com/embed/9vSyLC-H0f4"
+      title="wanbed「Beat」Music Video"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen></iframe>
   </div>
 
-  <p class="credits" style="margin-top:2rem;">
+  <p class="credits">
     <strong>Director / Camera / Editor</strong>：Yusuke Arai (PLN2)<br>
     <strong>Assistant Director</strong>：Rui Kawase<br>
     <strong>Location</strong>：山中湖<br><br>
