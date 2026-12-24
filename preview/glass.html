@@ -94,8 +94,8 @@
     }
     nav.condensed{ width:min(760px, calc(100% - 28px)); padding:.44rem 1rem; border-radius:22px;
       box-shadow:0 14px 40px rgba(18,24,38,.18), 0 2px 6px rgba(18,24,38,.08); }
-    nav .nav-logo img{ height:17px; width:auto; display:block; filter:drop-shadow(0 0 3px rgba(255,255,255,.9)); transition:height .55s var(--ease); }
-    nav.condensed .nav-logo img{ height:14px; }
+    nav .nav-logo img{ height:24px; width:auto; display:block; filter:drop-shadow(0 0 3px rgba(255,255,255,.95)) drop-shadow(0 1px 1px rgba(40,48,62,.35)); transition:height .55s var(--ease); }
+    nav.condensed .nav-logo img{ height:20px; }
     .nav-links{ display:flex; gap:.2rem; }
     .nav-links a{
       position:relative; font-size:.64rem; letter-spacing:.2em; text-transform:uppercase;
@@ -164,10 +164,106 @@
       *{ transition-duration:.01ms !important; }
     }
 
+
+    /* ---------- welcome screen ---------- */
+    #intro{
+      position:fixed; inset:0; z-index:999; display:grid; place-items:center;
+      background:rgba(238,241,247,.94);
+      -webkit-backdrop-filter:blur(40px) saturate(140%); backdrop-filter:blur(40px) saturate(140%);
+      animation:introOut .85s var(--ease) 2.05s forwards;
+    }
+    @keyframes introOut{ to{ opacity:0; visibility:hidden; pointer-events:none; } }
+    #intro .aurora{ position:absolute; opacity:1; filter:blur(66px) saturate(135%); -webkit-mask-image:none; mask-image:none; }
+    #intro .aurora i{ animation-duration:10s; }
+    #intro .aurora i:nth-child(1){ width:40vw; height:40vw; left:8vw; top:14vh; }
+    #intro .aurora i:nth-child(2){ width:34vw; height:34vw; right:10vw; top:8vh; }
+    #intro .aurora i:nth-child(3){ width:32vw; height:32vw; left:38vw; top:46vh; }
+
+    .intro-glass{
+      position:relative; overflow:hidden; isolation:isolate;
+      display:flex; flex-direction:column; align-items:center; gap:1rem;
+      padding:2.7rem 3.6rem 2.3rem; border-radius:34px;
+      background:linear-gradient(135deg, rgba(255,255,255,.66) 0%, rgba(255,255,255,.26) 52%, rgba(255,255,255,.6) 100%);
+      -webkit-backdrop-filter:blur(16px) saturate(230%) brightness(1.04);
+      backdrop-filter:blur(16px) saturate(230%) brightness(1.04);
+      box-shadow:0 34px 80px rgba(18,24,38,.22), 0 6px 18px rgba(18,24,38,.1);
+      opacity:0; transform:scale(.86);
+      animation:glassIn 1s var(--ease) .12s forwards, glassOut .75s var(--ease) 2s forwards;
+    }
+    @keyframes glassIn{ to{ opacity:1; transform:scale(1); } }
+    @keyframes glassOut{ to{ opacity:0; transform:scale(1.14); filter:blur(7px); } }
+    .intro-glass::before{
+      content:""; position:absolute; inset:0; border-radius:inherit; padding:1.2px;
+      background:linear-gradient(140deg, rgba(255,255,255,.95) 0%, rgba(255,255,255,.35) 26%,
+        rgba(255,255,255,.05) 48%, rgba(255,255,255,.35) 72%, rgba(255,255,255,.95) 100%);
+      -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite:xor; mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite:exclude; pointer-events:none; z-index:3;
+    }
+    /* light travelling across the surface */
+    .intro-sheen{
+      position:absolute; top:-60%; left:-40%; width:36%; height:220%; z-index:2; pointer-events:none;
+      background:linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.75), rgba(255,255,255,0));
+      transform:rotate(18deg) translateX(-120%); filter:blur(7px);
+      animation:sheen 1.5s var(--ease) .55s forwards;
+    }
+    @keyframes sheen{ to{ transform:rotate(18deg) translateX(420%); } }
+
+    .intro-logo{
+      height:54px; width:auto; display:block; z-index:1;
+      filter:drop-shadow(0 2px 5px rgba(40,48,62,.3));
+      opacity:0; transform:translateY(7px) scale(.97);
+      animation:introItem .8s var(--ease) .42s forwards;
+    }
+    .intro-cap{
+      font-size:.6rem; letter-spacing:.34em; text-transform:uppercase; color:#5d6471; z-index:1;
+      text-shadow:0 0 6px rgba(255,255,255,.8);
+      opacity:0; transform:translateY(6px); animation:introItem .8s var(--ease) .72s forwards;
+    }
+    @keyframes introItem{ to{ opacity:1; transform:none; } }
+
+    @media (max-width:640px){
+      .intro-glass{ padding:2rem 2.2rem 1.8rem; border-radius:28px; }
+      .intro-logo{ height:34px; }
+    }
+    @media (prefers-reduced-motion: reduce){
+      #intro{ display:none; }
+    }
+
+
+    /* ---------- footer SNS, same material ---------- */
+    footer{ padding:3rem 2.5rem; }
+    .footer-inner{ max-width:960px; margin:0 auto; }
+    .sns-links{ gap:.55rem; }
+    .sns-btn{
+      border:0; border-radius:999px; padding:.5rem 1rem; color:#2a2f3a; font-size:.68rem;
+      background:linear-gradient(135deg, rgba(255,255,255,.52), rgba(255,255,255,.2));
+      -webkit-backdrop-filter:blur(14px) saturate(190%); backdrop-filter:blur(14px) saturate(190%);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.88), inset 0 -1px 0 rgba(255,255,255,.3),
+                 0 5px 16px rgba(18,24,38,.09);
+      transition:transform .45s var(--ease), box-shadow .45s var(--ease), background .45s var(--ease), color .35s var(--ease);
+    }
+    .sns-btn:hover{
+      color:#000; transform:translateY(-2px) scale(1.04);
+      background:linear-gradient(135deg, rgba(255,255,255,.74), rgba(255,255,255,.38));
+      box-shadow:inset 0 1px 0 #fff, 0 11px 26px rgba(18,24,38,.15);
+    }
+    .sns-btn:active{ transform:scale(.97); }
+    .footer-logo{ letter-spacing:.2em; }
+
   </style>
 </head>
 <body>
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<div id="intro" aria-hidden="true">
+  <div class="aurora"><i></i><i></i><i></i></div>
+  <div class="intro-glass">
+    <img class="intro-logo" src="../images/logo.png" alt="7777777">
+    <div class="intro-cap">interview media</div>
+    <span class="intro-sheen"></span>
+  </div>
+</div>
 
 <nav>
   <a href="glass.html" class="nav-logo">

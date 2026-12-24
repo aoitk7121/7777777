@@ -52,7 +52,7 @@ nav {
   display: flex; align-items: center; justify-content: space-between;
   height: 64px; position: sticky; top: 0; z-index: 100;
 }
-.nav-logo img { height: 34px; width: auto; }
+.nav-logo img { height: 22px; width: auto; filter: drop-shadow(0 1px 1px rgba(40,48,62,.18)); }
 .nav-logo-text { font-size: 1.1rem; font-weight: 600; letter-spacing: 0.2em; color: var(--text); text-decoration: none; }
 .nav-links { display: flex; gap: 2.5rem; }
 .nav-links a { font-size: 0.7rem; font-weight: 400; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
