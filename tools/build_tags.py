@@ -189,14 +189,17 @@ def main():
                    for m in picked)
                + "</div></div>")
 
+        # remove any blocks left by a previous run, then insert fresh ones
+        while True:
+            span = find_block(s, '<div class="article-tags">')
+            if not span:
+                break
+            s = s[:span[0]] + s[span[1]:]
         span = find_block(s, '<div class="related-section">')
         if span:
             s = s[:span[0]] + chips + rel + s[span[1]:]
         else:
             s = re.sub(r"(</div>\s*<footer)", chips + rel + r"\1", s, count=1)
-
-        # drop any chip block left over from a previous run
-        s = re.sub(r'<div class="article-tags">.*?</div></div></div>(?=<div class="article-tags">)', "", s, flags=re.S)
         p.write_text(s, encoding="utf-8")
 
     print("tag pages:", len(TAGS), "| posts updated:", len(entries))
