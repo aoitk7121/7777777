@@ -15,8 +15,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://7777777.jp/tag/freeday.html">
   <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/glass.css">
 </head>
 <body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 <nav>
   <a href="../index.html" class="nav-logo"><img src="../images/logo.png" alt="7777777" onerror="this.outerHTML='<span class=nav-logo-text>7777777</span>'"></a>
   <div class="nav-links">
@@ -70,5 +72,23 @@
     </div>
   </div>
 </footer>
+<button class="to-top glass" aria-label="back to top" onclick="scrollTo({top:0,behavior:'smooth'})">
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+<script>
+  (function(){
+    var nav = document.querySelector('nav'), top = document.querySelector('.to-top'), ticking = false;
+    if(!nav) return;
+    addEventListener('scroll', function(){
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(function(){
+        var y = scrollY;
+        nav.classList.toggle('condensed', y > 40);
+        if (top) top.classList.toggle('show', y > 600);
+        ticking = false;
+      });
+    }, { passive: true });
+  })();
+</script>
 </body>
 </html>

@@ -30,8 +30,10 @@
     .article-tag { display: inline-block; font-family: 'DM Sans', sans-serif; font-size: 0.58rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-dim); border: 1px solid #ddd; padding: 2px 8px; border-radius: 2px; }
     @media (max-width: 600px) { .hero { padding: 3rem 1.2rem 2.5rem; } .articles { padding: 2.5rem 1.2rem 3rem; } .article-item { grid-template-columns: 72px 1fr; gap: 1rem; } .article-thumb { width: 72px; height: 72px; } }
   </style>
+  <link rel="stylesheet" href="../css/glass.css">
 </head>
 <body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 <nav>
   <a href="../index.html" class="nav-logo"><img src="../images/logo.png" alt="7777777" onerror="this.outerHTML='<span class=nav-logo-text>7777777</span>'"></a>
   <div class="nav-links"><a href="../index.html">home</a><a href="index.html">article</a><a href="../about/index.html">about</a><a href="../about/index.html#for-artist">for artist</a></div>
@@ -137,5 +139,23 @@
     </div>
   </div>
 </footer>
+<button class="to-top glass" aria-label="back to top" onclick="scrollTo({top:0,behavior:'smooth'})">
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+<script>
+  (function(){
+    var nav = document.querySelector('nav'), top = document.querySelector('.to-top'), ticking = false;
+    if(!nav) return;
+    addEventListener('scroll', function(){
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(function(){
+        var y = scrollY;
+        nav.classList.toggle('condensed', y > 40);
+        if (top) top.classList.toggle('show', y > 600);
+        ticking = false;
+      });
+    }, { passive: true });
+  })();
+</script>
 </body>
 </html>
